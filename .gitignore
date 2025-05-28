@@ -1,0 +1,23 @@
+# Python/Django specific
+
+**pycache**/ \*.py\[cod\] \*.pyc \*.pyo \*.pyd
+
+# Virtual environment
+
+env/ venv/ ENV/
+
+# Django specific
+
+\*.sqlite3 media/ \*.log
+
+# IDEs and editors
+
+.vscode/ .idea/ \*.sublime-project \*.sublime-workspace
+
+# OS generated files
+
+.DS_Store Thumbs.db
+
+# Env File
+
+.env
