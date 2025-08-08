@@ -1,0 +1,69 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+
+{% if user.is_authenticated %}
+    {% block content %}
+        <div class="container">
+            <div class="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card mt-1">
+                            <div class="card-body">
+                                <nav aria-label="breadcrumb" class="mt-2">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+                                        <li class="breadcrumb-item"><a href="{% url 'All projects' %}">Projects</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">Add Project</li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                {# main content start #}
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <img src="{% static 'assets/img/add projects.png' %}" class="img-fluid">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="fw-bolder">Add Project here..</h3>
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    {% for field in form %}
+                                        <div class="mb-3">
+                                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                            {{ field }}
+                                            {% if field.errors %}
+                                                <div>
+                                                    {{ field.errors|join:", " }}
+                                                </div>
+                                                <script>
+                                                    iziToast.error({
+                                                        title: 'Error',
+                                                        message: '{{ field.errors|join:", "|escapejs }}',
+                                                        position: 'topRight',
+                                                        timeout: 5000
+                                                    })
+                                                </script>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                    <button type="submit" class="btn btn-outline-dark mt-4">Submit <span><i
+                                            class="fas fa-upload"></i></span></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                {# main content end  #}
+            </div>
+        </div>
+    {% endblock %}
+{% endif %}

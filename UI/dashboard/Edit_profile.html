@@ -1,0 +1,52 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+
+{% if user.is_authenticated %}
+    {% block content %}
+        <div class="container">
+            <div class="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card mt-1">
+                            <div class="card-body">
+                                <nav aria-label="breadcrumb" class="mt-2">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+                                        <li class="breadcrumb-item"><a href="{% url 'edit profile' %}">Profile</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">Edit Profile</li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# main content start #}
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h3>Edit Profile</h3>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+        </div>
+
+        {# main conternt end #}
+        </div>
+        </div>
+
+    {% endblock %}
+{% endif %}
+
+

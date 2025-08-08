@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {#    link to css #}
+    <link rel="stylesheet" href="{% static 'assets/css/mdboostrap.min.css' %}">
+    <title>Base Auth</title>
+
+    {#    izitoast#}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+</head>
+<body>
+
+{% block content %}
+
+{% endblock %}
+{% if messages %}
+    <script>
+        {% for message in messages %}
+            iziToast.{{ message.tags|default:'info' }}({
+                title: '{{ message.tags|title|default:'Info' }}',
+                message: '{{ message|escapejs }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        {% endfor %}
+    </script>
+{% endif %}
+{% if request.GET.logout %}
+    <script>
+        iziToast.success({
+            title: 'Success',
+            message: 'You have been logged out successfully.',
+            position: 'topRight',
+            timeout: 5000
+        });
+    </script>
+{% endif %}
+
+{#link to js #}
+<script src="{% static 'assets/js/mdbootstrap.min.js' %}"></script>
+
+{#animate icon #}
+<script
+        src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+        type="module"
+></script>
+
+</body>
+</html>

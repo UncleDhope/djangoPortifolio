@@ -15,8 +15,18 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-]
+    path('', include('frontend.urls')),
+    path('auth/', include('authetication.urls')),
+    path('backend/', include('backend.urls'))
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_URL)
+
+# Security Notes:
+#
+# static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) is only used in development (DEBUG = True). In production, configure a web server (e.g., Nginx) to serve media files.
+# Ensure MEDIA_URL and MEDIA_ROOT are set in settings.py (already included in the previous step).
